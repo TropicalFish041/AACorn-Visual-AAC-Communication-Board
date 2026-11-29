@@ -7,7 +7,6 @@ import data_access.SystemTextToSpeech;
 import entity.ChildProfile;
 import entity.CommunicationBoard;
 import entity.CommunicationDraft;
-import entity.CommunicationMessage;
 import entity.Pictogram;
 import entity.WordType;
 import interface_adapter.communicate_request.CommunicateRequestController;
@@ -42,7 +41,6 @@ import javax.swing.SwingUtilities;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -204,15 +202,7 @@ public class Main {
             workers.shutdown();
         }
 
-        ChildProfile profile = new ChildProfile(board, new ArrayList<>());
-        LocalDateTime now = LocalDateTime.now();
-        Pictogram water = board.getPictograms().get(0);
-        Pictogram mom = board.getPictograms().get(1);
-        profile.addMessage(new CommunicationMessage(List.of(mom), "I want mom.",
-                now.minusDays(1).withHour(15).withMinute(20)));
-        profile.addMessage(new CommunicationMessage(List.of(water), "I want water.",
-                now.withHour(10).withMinute(0)));
-        return profile;
+        return new ChildProfile(board, new ArrayList<>());
     }
 
     private static List<Pictogram> searchStarter(ArasaacDataAccessObject arasaac, String query) {
