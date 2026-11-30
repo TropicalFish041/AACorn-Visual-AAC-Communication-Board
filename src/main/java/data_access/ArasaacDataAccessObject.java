@@ -165,9 +165,6 @@ public final class ArasaacDataAccessObject implements PictogramSearchDataAccessI
         if (arasaacType == 3) {
             return WordType.ACTION;
         }
-        if (arasaacType == 2) {
-            return WordType.THING;
-        }
         return WordType.THING;
     }
 

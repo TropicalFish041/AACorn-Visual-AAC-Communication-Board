@@ -167,9 +167,17 @@ See the UML class diagram below for the actual instance variables and relevant m
 ## API Usage
 
 **API Name:** ARASAAC Data API  
-**Documentation:** [ARASAAC Data API](https://developers.arasaac.org/data-api)  
+**Documentation:** [ARASAAC Data API](https://arasaac.org/developers/api)  
 **How it is used in the program:** Search English pictograms by keyword; parse JSON metadata into `Pictogram` objects with IDs, labels, image URLs and word types. The label and type come from the same keyword entry (the one matching the search term, otherwise the first keyword): ARASAAC type 3 (verb) becomes `ACTION`; type 2 (noun), any other type or a missing type becomes `THING`. `ArasaacDataAccessObject` implements `PictogramSearchDataAccessInterface` and handles empty results and request failures.  
-**Status:** HTTP request construction and response handling have unit tests using simulated HTTP responses. A successful live call is not yet documented; the adapter is not wired into the Swing search screen on `main`.
+**Status:** ARASAAC search is available in Caregiver → Customize. Unit tests use simulated HTTP responses to verify request construction and response handling. A manual request to the public English keyword endpoint returned HTTP 200 and a JSON array for `water` on November 29, 2026.
+To reproduce the live check, run code below in terminal:
+
+```bash
+curl --fail --silent --show-error \
+  --output /tmp/aacorn-water.json \
+  --write-out 'HTTP %{http_code}\n' \
+  'https://api.arasaac.org/api/pictograms/en/search/water'
+```
 
 ## Design Diagrams
 
