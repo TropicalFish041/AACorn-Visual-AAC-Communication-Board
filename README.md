@@ -311,6 +311,6 @@ mvn clean test
 ## Notes
 
 - **Clean Architecture:** `entity` holds domain rules; `use_case` defines interactors and boundaries; `interface_adapter` holds controllers, presenters and view models; `data_access` implements gateways; `view` contains Swing screens; `app.Main` wires dependencies. Use-case-specific interfaces support interface segregation and dependency inversion.
-- **Persistence:** `main` uses `InMemoryProfileDataAccessObject`; data does not survive restarts. Local JSON storage (`data/profile.json`) for board, history and PIN is planned. Only sample data is used for development.
+- **Persistence:** AACorn stores the communication board, linked vocabulary, message history, and caregiver PIN in `data/profile.json` on the local device. Saved data is loaded when the app starts and survives restarts.
 - **Workflow:** Features are developed on branches and reviewed through pull requests before merging into `main`.
 - **Scope:** Help/Stop/Break shortcuts are present in the prototype but not yet integrated into message recording. Multiple child profiles and clinical features are out of scope.
