@@ -23,27 +23,25 @@ public class CommunicateRequestPresenter
     public void prepareSuccessView(
             CommunicateRequestOutputData outputData) {
 
-        List<CommunicateRequestState.PictogramItem> items =
-                new ArrayList<>();
-
-        for (CommunicateRequestOutputData.PictogramItem item
-                : outputData.getAvailablePictograms()) {
-
-            items.add(
-                    new CommunicateRequestState.PictogramItem(
-                            item.getId(),
-                            item.getLabel(),
-                            item.getImageLocation()));
-        }
-
         CommunicateRequestState state = viewModel.getState();
 
-        state.setPictograms(items);
+        state.setPictograms(toItems(outputData.getAvailablePictograms()));
+        state.setLinkedThings(toItems(outputData.getLinkedThings()));
         state.setPreviewText(outputData.getPreviewText());
         state.setHasSelection(outputData.hasSelection());
         state.setErrorMessage(null);
 
         viewModel.firePropertyChange();
+    }
+
+    private static List<CommunicateRequestState.PictogramItem> toItems(
+            List<CommunicateRequestOutputData.PictogramItem> pictograms) {
+        List<CommunicateRequestState.PictogramItem> items = new ArrayList<>();
+        for (CommunicateRequestOutputData.PictogramItem item : pictograms) {
+            items.add(new CommunicateRequestState.PictogramItem(
+                    item.getId(), item.getLabel(), item.getImageLocation()));
+        }
+        return items;
     }
 
     @Override

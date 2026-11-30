@@ -10,6 +10,7 @@ import java.util.List;
 public class CommunicateRequestState {
 
     private List<PictogramItem> pictograms = new ArrayList<>();
+    private List<PictogramItem> linkedThings = List.of();
     private String previewText = "";
     private boolean hasSelection;
     private String errorMessage;
@@ -20,6 +21,14 @@ public class CommunicateRequestState {
 
     public void setPictograms(List<PictogramItem> pictograms) {
         this.pictograms = new ArrayList<>(pictograms);
+    }
+
+    public List<PictogramItem> getLinkedThings() {
+        return linkedThings;
+    }
+
+    public void setLinkedThings(List<PictogramItem> linkedThings) {
+        this.linkedThings = List.copyOf(linkedThings);
     }
 
     public String getPreviewText() {

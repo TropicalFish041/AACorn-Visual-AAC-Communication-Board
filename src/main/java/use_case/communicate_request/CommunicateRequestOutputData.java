@@ -11,11 +11,13 @@ import java.util.Objects;
 public final class CommunicateRequestOutputData {
 
     private final List<PictogramItem> availablePictograms;
+    private final List<PictogramItem> linkedThings;
     private final String previewText;
     private final boolean hasSelection;
 
     public CommunicateRequestOutputData(
             List<PictogramItem> availablePictograms,
+            List<PictogramItem> linkedThings,
             String previewText,
             boolean hasSelection) {
 
@@ -23,6 +25,7 @@ public final class CommunicateRequestOutputData {
                 new ArrayList<>(Objects.requireNonNull(
                         availablePictograms,
                         "availablePictograms cannot be null")));
+        this.linkedThings = List.copyOf(linkedThings);
 
         this.previewText =
                 Objects.requireNonNull(previewText, "previewText cannot be null");
@@ -32,6 +35,10 @@ public final class CommunicateRequestOutputData {
 
     public List<PictogramItem> getAvailablePictograms() {
         return availablePictograms;
+    }
+
+    public List<PictogramItem> getLinkedThings() {
+        return linkedThings;
     }
 
     public String getPreviewText() {

@@ -1,10 +1,8 @@
 package use_case.communicate_request;
 
-import entity.CommunicationBoard;
 import entity.CommunicationDraft;
 import entity.Pictogram;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -43,8 +41,16 @@ public class CommunicateRequestInteractor
 
     @Override
     public void selectPictogram(int pictogramId) {
-        CommunicationBoard board = dataAccess.getBoard();
-        Pictogram pictogram = findPictogram(board, pictogramId);
+        selectFrom(dataAccess.getBoard().getPictograms(), pictogramId);
+    }
+
+    @Override
+    public void selectLinkedThing(int pictogramId) {
+        selectFrom(linkedThings(), pictogramId);
+    }
+
+    private void selectFrom(List<Pictogram> choices, int pictogramId) {
+        Pictogram pictogram = findPictogram(choices, pictogramId);
 
         if (pictogram == null) {
             presenter.prepareFailView(PICTOGRAM_NOT_FOUND);
@@ -71,10 +77,10 @@ public class CommunicateRequestInteractor
     }
 
     private Pictogram findPictogram(
-            CommunicationBoard board,
+            List<Pictogram> choices,
             int pictogramId) {
 
-        for (Pictogram pictogram : board.getPictograms()) {
+        for (Pictogram pictogram : choices) {
             if (pictogram.getId() == pictogramId) {
                 return pictogram;
             }
@@ -83,24 +89,27 @@ public class CommunicateRequestInteractor
         return null;
     }
 
-    private void presentCurrentState() {
-        CommunicationBoard board = dataAccess.getBoard();
-
-        List<CommunicateRequestOutputData.PictogramItem> items =
-                new ArrayList<>();
-
-        for (Pictogram pictogram : board.getPictograms()) {
-            items.add(
-                    new CommunicateRequestOutputData.PictogramItem(
-                            pictogram.getId(),
-                            pictogram.getLabel(),
-                            pictogram.getImageLocation()));
+    private List<Pictogram> linkedThings() {
+        List<Pictogram> selections = draft.getSelectedPictograms();
+        if (selections.isEmpty()) {
+            return List.of();
         }
+        Pictogram last = selections.get(selections.size() - 1);
+        return last.isAction() ? dataAccess.getLinks().getThings(last) : List.of();
+    }
 
-        presenter.prepareSuccessView(
-                new CommunicateRequestOutputData(
-                        items,
-                        draft.previewText(),
-                        !draft.isEmpty()));
+    private void presentCurrentState() {
+        presenter.prepareSuccessView(new CommunicateRequestOutputData(
+                toItems(dataAccess.getBoard().getPictograms()),
+                toItems(linkedThings()),
+                draft.previewText(),
+                !draft.isEmpty()));
+    }
+
+    private static List<CommunicateRequestOutputData.PictogramItem> toItems(List<Pictogram> pictograms) {
+        return pictograms.stream()
+                .map(pictogram -> new CommunicateRequestOutputData.PictogramItem(
+                        pictogram.getId(), pictogram.getLabel(), pictogram.getImageLocation()))
+                .collect(java.util.stream.Collectors.toList());
     }
 }

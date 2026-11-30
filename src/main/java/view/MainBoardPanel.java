@@ -23,6 +23,7 @@ import java.awt.Font;
 import java.awt.Dimension;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.IntConsumer;
 
 /** Child-facing communication board. */
 public class MainBoardPanel extends JPanel {
@@ -39,12 +40,16 @@ public class MainBoardPanel extends JPanel {
     private final JTextField messageBar = new JTextField();
     private final JLabel status = new JLabel(" ");
     private final JPanel pictogramGrid = new JPanel(new GridLayout(2, 3, 8, 8));
+    private final JPanel linkedGrid = new JPanel(new GridLayout(0, 3, 8, 8));
+    private final JPanel linkedArea = new JPanel(new BorderLayout(8, 8));
     private final JButton deleteButton = new JButton("Delete");
     private final JButton clearButton = new JButton("Clear");
     private final JButton speakButton = new JButton("Speak");
     private final PictogramIconLoader icons = new PictogramIconLoader();
 
     private List<CommunicateRequestState.PictogramItem> displayedItems;
+
+    private List<CommunicateRequestState.PictogramItem> displayedLinks = List.of();
 
     public MainBoardPanel(
             Navigator navigator,
@@ -125,7 +130,13 @@ public class MainBoardPanel extends JPanel {
                 startSpeech(speechController::speak, null));
         JPanel centre = new JPanel(new BorderLayout(8, 8));
         centre.add(messageArea, BorderLayout.NORTH);
-        centre.add(pictogramGrid, BorderLayout.CENTER);
+        linkedArea.add(new JLabel("Linked words"), BorderLayout.NORTH);
+        linkedArea.add(linkedGrid, BorderLayout.CENTER);
+        linkedArea.setVisible(false);
+        JPanel choiceArea = new JPanel(new BorderLayout(8, 8));
+        choiceArea.add(pictogramGrid, BorderLayout.CENTER);
+        choiceArea.add(linkedArea, BorderLayout.SOUTH);
+        centre.add(choiceArea, BorderLayout.CENTER);
         centre.add(speakButton, BorderLayout.SOUTH);
         return centre;
     }
@@ -197,6 +208,9 @@ public class MainBoardPanel extends JPanel {
         for (Component component : pictogramGrid.getComponents()) {
             component.setEnabled(editable);
         }
+        for (Component component : linkedGrid.getComponents()) {
+            component.setEnabled(editable);
+        }
     }
 
     private void render(CommunicateRequestState state) {
@@ -206,24 +220,30 @@ public class MainBoardPanel extends JPanel {
                 ? "No pictograms available." : " ");
         if (!sameItems(displayedItems, state.getPictograms())) {
             displayedItems = new ArrayList<>(state.getPictograms());
-            renderPictograms(displayedItems);
+            renderPictograms(pictogramGrid, displayedItems, "pictogram-", controller::selectPictogram);
+        }
+        if (!sameItems(displayedLinks, state.getLinkedThings())) {
+            displayedLinks = state.getLinkedThings();
+            renderPictograms(linkedGrid, displayedLinks, "linked-", controller::selectLinkedThing);
+            linkedArea.setVisible(!displayedLinks.isEmpty());
         }
         updateControls(state);
     }
 
-    private void renderPictograms(List<CommunicateRequestState.PictogramItem> items) {
-        pictogramGrid.removeAll();
+    private void renderPictograms(JPanel grid, List<CommunicateRequestState.PictogramItem> items,
+                                  String namePrefix, IntConsumer select) {
+        grid.removeAll();
         for (CommunicateRequestState.PictogramItem item : items) {
             JButton button = new JButton(item.getLabel());
-            button.setName("pictogram-" + item.getId());
+            button.setName(namePrefix + item.getId());
             button.setHorizontalTextPosition(SwingConstants.CENTER);
             button.setVerticalTextPosition(SwingConstants.BOTTOM);
-            button.addActionListener(event -> controller.selectPictogram(item.getId()));
+            button.addActionListener(event -> select.accept(item.getId()));
             icons.load(item.getImageLocation(), button);
-            pictogramGrid.add(button);
+            grid.add(button);
         }
-        pictogramGrid.revalidate();
-        pictogramGrid.repaint();
+        grid.revalidate();
+        grid.repaint();
     }
 
     private static boolean sameItems(List<CommunicateRequestState.PictogramItem> previous,

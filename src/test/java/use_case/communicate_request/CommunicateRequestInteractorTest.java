@@ -1,10 +1,18 @@
 package use_case.communicate_request;
 
+import data_access.InMemoryProfileDataAccessObject;
+import data_access.JsonProfileDataAccessObject;
+import entity.ChildProfile;
 import entity.CommunicationBoard;
 import entity.CommunicationDraft;
+import entity.LinkedVocabulary;
 import entity.Pictogram;
+import entity.WordType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+import java.nio.file.Path;
 
 import java.util.List;
 
@@ -35,7 +43,7 @@ class CommunicateRequestInteractorTest {
         presenter = new RecordingPresenter();
 
         CommunicateRequestDataAccessInterface dataAccess =
-                () -> board;
+                new InMemoryProfileDataAccessObject(new ChildProfile(board, List.of()));
 
         interactor =
                 new CommunicateRequestInteractor(
@@ -134,6 +142,38 @@ class CommunicateRequestInteractorTest {
                 presenter.error);
 
         assertTrue(draft.isEmpty());
+    }
+
+    @Test
+    void savedActionLinksAreSelectableAndFollowTheDraft(@TempDir Path directory) {
+        Pictogram play = new Pictogram(3, "play", "play.png", WordType.ACTION);
+        String[] words = {"ball", "blocks", "train", "doll", "puzzle", "drum"};
+        board.addPictogram(play);
+        LinkedVocabulary links = new LinkedVocabulary();
+        for (int index = 0; index < words.length; index++) {
+            links.link(play, new Pictogram(10 + index, words[index], words[index] + ".png"));
+        }
+        Path path = directory.resolve("profile.json");
+        new JsonProfileDataAccessObject(path, new ChildProfile()).saveVocabulary(board, links);
+        interactor = new CommunicateRequestInteractor(
+                new JsonProfileDataAccessObject(path, new ChildProfile()), presenter, draft);
+
+        interactor.loadBoard();
+        assertTrue(presenter.output.getLinkedThings().isEmpty());
+        interactor.selectPictogram(play.getId());
+        assertEquals(List.of("water", "apple", "play"), labels(presenter.output));
+        assertEquals(List.of(words), presenter.output.getLinkedThings().stream()
+                .map(CommunicateRequestOutputData.PictogramItem::getLabel)
+                .collect(java.util.stream.Collectors.toList()));
+
+        interactor.selectLinkedThing(10);
+        assertEquals("I want to play ball.", presenter.output.getPreviewText());
+        assertTrue(presenter.output.getLinkedThings().isEmpty());
+
+        interactor.removeLastSelection();
+        assertEquals(6, presenter.output.getLinkedThings().size());
+        interactor.clearDraft();
+        assertTrue(presenter.output.getLinkedThings().isEmpty());
     }
 
     private static List<String> labels(

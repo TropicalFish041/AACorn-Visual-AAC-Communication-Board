@@ -24,9 +24,10 @@ class CommunicateRequestPresenterTest {
                         List.of(
                                 new CommunicateRequestOutputData.PictogramItem(
                                         1,
-                                        "water",
-                                        "water.png")),
-                        "I want water.",
+                                        "play",
+                                        "play.png")),
+                        List.of(new CommunicateRequestOutputData.PictogramItem(2, "ball", "ball.png")),
+                        "I want to play.",
                         true);
 
         presenter.prepareSuccessView(output);
@@ -35,7 +36,7 @@ class CommunicateRequestPresenterTest {
                 viewModel.getState();
 
         assertEquals(
-                "I want water.",
+                "I want to play.",
                 state.getPreviewText());
 
         assertEquals(
@@ -43,8 +44,11 @@ class CommunicateRequestPresenterTest {
                 state.getPictograms().size());
 
         assertEquals(
-                "water",
+                "play",
                 state.getPictograms().get(0).getLabel());
+
+        assertEquals(1, state.getLinkedThings().size());
+        assertEquals("ball", state.getLinkedThings().get(0).getLabel());
 
         assertTrue(state.hasSelection());
         assertNull(state.getErrorMessage());

@@ -15,6 +15,9 @@ public interface CommunicateRequestInputBoundary {
      */
     void selectPictogram(int pictogramId);
 
+    /** Appends a linked thing for the last action in the draft. */
+    void selectLinkedThing(int pictogramId);
+
     /**
      * Removes the most recently selected pictogram.
      */

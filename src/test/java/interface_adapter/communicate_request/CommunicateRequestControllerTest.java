@@ -17,11 +17,13 @@ class CommunicateRequestControllerTest {
 
         controller.loadBoard();
         controller.selectPictogram(7);
+        controller.selectLinkedThing(8);
         controller.removeLastSelection();
         controller.clearDraft();
 
         assertEquals(1, interactor.loadCount);
         assertEquals(7, interactor.selectedId);
+        assertEquals(8, interactor.linkedId);
         assertEquals(1, interactor.removeCount);
         assertEquals(1, interactor.clearCount);
     }
@@ -31,6 +33,7 @@ class CommunicateRequestControllerTest {
 
         private int loadCount;
         private int selectedId = -1;
+        private int linkedId = -1;
         private int removeCount;
         private int clearCount;
 
@@ -42,6 +45,11 @@ class CommunicateRequestControllerTest {
         @Override
         public void selectPictogram(int pictogramId) {
             selectedId = pictogramId;
+        }
+
+        @Override
+        public void selectLinkedThing(int pictogramId) {
+            linkedId = pictogramId;
         }
 
         @Override

@@ -22,6 +22,10 @@ public class CommunicateRequestController {
         interactor.selectPictogram(pictogramId);
     }
 
+    public void selectLinkedThing(int pictogramId) {
+        interactor.selectLinkedThing(pictogramId);
+    }
+
     public void removeLastSelection() {
         interactor.removeLastSelection();
     }
