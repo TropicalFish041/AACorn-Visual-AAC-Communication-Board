@@ -5,7 +5,7 @@ import entity.LinkedVocabulary;
 
 /** Stores both parts of the child's vocabulary together. */
 public interface BoardCustomizationDataAccess extends CustomizeBoardDataAccessInterface {
-    LinkedVocabulary getLinks();
+  LinkedVocabulary getLinks();
 
-    void saveVocabulary(CommunicationBoard board, LinkedVocabulary links);
+  void saveVocabulary(CommunicationBoard board, LinkedVocabulary links);
 }

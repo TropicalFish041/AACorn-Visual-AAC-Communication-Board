@@ -1,14 +1,10 @@
 package use_case.caregiver_pin;
 
-/**
- * Data access required by UC5.
- */
+/** Data access required by UC5. */
 public interface PinDataAccessInterface {
 
-    /**
-     * Returns the saved PIN, or null if no PIN has been set.
-     */
-    String getPin();
+  /** Returns the saved PIN, or null if no PIN has been set. */
+  String getPin();
 
-    void savePin(String pin);
+  void savePin(String pin);
 }

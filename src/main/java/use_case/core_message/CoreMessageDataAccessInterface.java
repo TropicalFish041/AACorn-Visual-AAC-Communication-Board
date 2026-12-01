@@ -4,6 +4,6 @@ import entity.CommunicationMessage;
 
 public interface CoreMessageDataAccessInterface {
 
-    /** Saves a completed Help / Stop / Break message to the child's history. */
-    void saveMessage(CommunicationMessage message);
+  /** Saves a completed Help / Stop / Break message to the child's history. */
+  void saveMessage(CommunicationMessage message);
 }

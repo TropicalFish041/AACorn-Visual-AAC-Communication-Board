@@ -6,43 +6,39 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
-/**
- * An immutable completed message sent by the child.
- */
+/** An immutable completed message sent by the child. */
 public final class CommunicationMessage {
 
-    private final List<Pictogram> selectedPictograms;
-    private final String text;
-    private final LocalDateTime timestamp;
+  private final List<Pictogram> selectedPictograms;
+  private final String text;
+  private final LocalDateTime timestamp;
 
-    public CommunicationMessage(List<Pictogram> selectedPictograms,
-                                String text,
-                                LocalDateTime timestamp) {
-        Objects.requireNonNull(selectedPictograms, "selectedPictograms cannot be null");
-        Objects.requireNonNull(timestamp, "timestamp cannot be null");
+  public CommunicationMessage(
+      List<Pictogram> selectedPictograms, String text, LocalDateTime timestamp) {
+    Objects.requireNonNull(selectedPictograms, "selectedPictograms cannot be null");
+    Objects.requireNonNull(timestamp, "timestamp cannot be null");
 
-        if (selectedPictograms.isEmpty()) {
-            throw new IllegalArgumentException("message must contain at least one pictogram");
-        }
-        if (text == null || text.isBlank()) {
-            throw new IllegalArgumentException("text cannot be blank");
-        }
-
-        this.selectedPictograms =
-                Collections.unmodifiableList(new ArrayList<>(selectedPictograms));
-        this.text = text;
-        this.timestamp = timestamp;
+    if (selectedPictograms.isEmpty()) {
+      throw new IllegalArgumentException("message must contain at least one pictogram");
+    }
+    if (text == null || text.isBlank()) {
+      throw new IllegalArgumentException("text cannot be blank");
     }
 
-    public List<Pictogram> getSelectedPictograms() {
-        return selectedPictograms;
-    }
+    this.selectedPictograms = Collections.unmodifiableList(new ArrayList<>(selectedPictograms));
+    this.text = text;
+    this.timestamp = timestamp;
+  }
 
-    public String getText() {
-        return text;
-    }
+  public List<Pictogram> getSelectedPictograms() {
+    return selectedPictograms;
+  }
 
-    public LocalDateTime getTimestamp() {
-        return timestamp;
-    }
+  public String getText() {
+    return text;
+  }
+
+  public LocalDateTime getTimestamp() {
+    return timestamp;
+  }
 }

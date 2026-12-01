@@ -1,27 +1,17 @@
 package use_case.communicate_request;
 
-/**
- * Input boundary for UC1 - Build a Request.
- */
+/** Input boundary for UC1 - Build a Request. */
 public interface CommunicateRequestInputBoundary {
 
-    /**
-     * Loads the current communication board.
-     */
-    void loadBoard();
+  /** Loads the current communication board. */
+  void loadBoard();
 
-    /**
-     * Appends one pictogram to the current draft.
-     */
-    void selectPictogram(int pictogramId);
+  /** Appends one pictogram to the current draft. */
+  void selectPictogram(int pictogramId);
 
-    /**
-     * Removes the most recently selected pictogram.
-     */
-    void removeLastSelection();
+  /** Removes the most recently selected pictogram. */
+  void removeLastSelection();
 
-    /**
-     * Clears the current draft.
-     */
-    void clearDraft();
+  /** Clears the current draft. */
+  void clearDraft();
 }
