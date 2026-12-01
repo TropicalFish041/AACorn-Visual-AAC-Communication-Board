@@ -40,6 +40,13 @@ public final class JsonProfileDataAccessObject
   private ObjectNode document;
   private ChildProfile profile;
 
+  /**
+   * Loads the profile at the given path or uses the initial profile if the file is absent.
+   *
+   * @param file path to the saved profile
+   * @param initialProfile profile to use when the file does not exist
+   * @throws IllegalStateException if an existing profile cannot be read
+   */
   public JsonProfileDataAccessObject(Path file, ChildProfile initialProfile) {
     this.file = file.toAbsolutePath();
     try {

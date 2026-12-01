@@ -14,6 +14,12 @@ public final class CustomizeBoardPresenter implements CustomizeBoardOutputBounda
   private final CustomizeBoardViewModel viewModel;
   private final Executor uiExecutor;
 
+  /**
+   * Creates a presenter for the caregiver screen.
+   *
+   * @param viewModel state to update when the use case publishes a result
+   * @param uiExecutor executor that publishes search results on the UI thread
+   */
   public CustomizeBoardPresenter(CustomizeBoardViewModel viewModel, Executor uiExecutor) {
     this.viewModel = viewModel;
     this.uiExecutor = uiExecutor;

@@ -5,11 +5,24 @@ import interface_adapter.customize_board.CustomizeBoardViewModel;
 import interface_adapter.customize_board.CustomizeBoardViewModel.Board;
 import interface_adapter.customize_board.CustomizeBoardViewModel.SearchResults;
 import interface_adapter.customize_board.CustomizeBoardViewModel.State;
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.awt.GridLayout;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.util.List;
-import javax.swing.*;
+import javax.swing.BorderFactory;
+import javax.swing.DefaultListCellRenderer;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JLabel;
+import javax.swing.JList;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextField;
+import javax.swing.ListSelectionModel;
+import javax.swing.SwingWorker;
 import use_case.customize_board.PictogramData;
 
 /** Caregiver controls for the main board, linked things and ARASAAC search. */
@@ -34,6 +47,14 @@ public final class CustomizeBoardPanel extends JPanel {
   private Board shownBoard;
   private SearchResults shownResults;
 
+  /**
+   * Creates the caregiver screen for editing the board and its linked things.
+   *
+   * @param nav navigator for returning to the caregiver menu
+   * @param controller handler for board edits and pictogram searches
+   * @param viewModel source of board and search state
+   * @param suggestions strip for linking suggested things to the selected action
+   */
   public CustomizeBoardPanel(
       Navigator nav,
       CustomizeBoardController controller,
@@ -107,7 +128,7 @@ public final class CustomizeBoardPanel extends JPanel {
   }
 
   private JPanel searchSection() {
-    JPanel panel = new JPanel(new BorderLayout(4, 4));
+    final JPanel panel = new JPanel(new BorderLayout(4, 4));
     JPanel input = new JPanel(new BorderLayout(4, 0));
     JLabel title = new JLabel("Search ARASAAC");
     title.setLabelFor(keyword);
@@ -117,7 +138,7 @@ public final class CustomizeBoardPanel extends JPanel {
     panel.add(input, BorderLayout.NORTH);
     panel.add(new JScrollPane(results), BorderLayout.CENTER);
 
-    JPanel footer = new JPanel(new BorderLayout());
+    final JPanel footer = new JPanel(new BorderLayout());
     JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEADING, 6, 0));
     JLabel typeLabel = new JLabel("Type");
     typeLabel.setLabelFor(type);
@@ -153,7 +174,7 @@ public final class CustomizeBoardPanel extends JPanel {
     if (!search.isEnabled()) {
       return;
     }
-    String query = keyword.getText();
+    final String query = keyword.getText();
     search.setEnabled(false);
     searchMessage.setText("Searching ARASAAC…");
     results.setListData(new PictogramData[0]);
@@ -202,7 +223,7 @@ public final class CustomizeBoardPanel extends JPanel {
     boardMessage.setToolTipText(state.boardMessage);
     if (state.board != shownBoard) {
       PictogramData selection = boardTiles.getSelectedValue();
-      PictogramData linkedSelection = linkedTiles.getSelectedValue();
+      final PictogramData linkedSelection = linkedTiles.getSelectedValue();
       shownBoard = state.board;
       boardTitle.setText(
           "Main board (" + shownBoard.tiles.size() + "/" + shownBoard.capacity + ")");

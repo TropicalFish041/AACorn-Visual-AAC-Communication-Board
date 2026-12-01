@@ -44,7 +44,13 @@ import use_case.customize_board.PictogramSearchException;
 import use_case.speak_message.SpeakMessageInteractor;
 import use_case.suggest_things.SuggestThingsInteractor;
 import use_case.view_history.ViewHistoryInteractor;
-import view.*;
+import view.AppFrame;
+import view.CustomizeBoardPanel;
+import view.HistoryPanel;
+import view.MainBoardPanel;
+import view.PinPanel;
+import view.ScreenNames;
+import view.SuggestionsStrip;
 
 /** Builds the application and connects dependencies. */
 public class Main {

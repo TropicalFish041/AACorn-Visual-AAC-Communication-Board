@@ -17,6 +17,13 @@ public final class CustomizeBoardInteractor implements CustomizeBoardInputBounda
   private final PictogramSearchDataAccessInterface search;
   private final CustomizeBoardOutputBoundary presenter;
 
+  /**
+   * Creates a use case for searching and editing the caregiver board.
+   *
+   * @param dataAccess storage for the board and its links
+   * @param search source of matching pictograms
+   * @param presenter output boundary for results and feedback
+   */
   public CustomizeBoardInteractor(
       BoardCustomizationDataAccess dataAccess,
       PictogramSearchDataAccessInterface search,

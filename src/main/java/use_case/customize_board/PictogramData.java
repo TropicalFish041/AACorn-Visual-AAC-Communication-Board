@@ -7,6 +7,14 @@ public final class PictogramData {
   private final String imageLocation;
   private final boolean action;
 
+  /**
+   * Creates a pictogram value for use across the Customize Board boundaries.
+   *
+   * @param id pictogram identifier
+   * @param label text displayed for the pictogram
+   * @param imageLocation location of the pictogram image
+   * @param action whether the pictogram represents an action
+   */
   public PictogramData(int id, String label, String imageLocation, boolean action) {
     this.id = id;
     this.label = label;

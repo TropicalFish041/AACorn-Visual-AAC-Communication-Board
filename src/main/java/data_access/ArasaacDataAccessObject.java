@@ -31,6 +31,7 @@ public final class ArasaacDataAccessObject implements PictogramSearchDataAccessI
   private final HttpRequestExecutor requestExecutor;
   private final ObjectMapper objectMapper;
 
+  /** Creates an ARASAAC client with the default HTTP transport and JSON mapper. */
   public ArasaacDataAccessObject() {
     this(createHttpRequestExecutor(), new ObjectMapper());
   }

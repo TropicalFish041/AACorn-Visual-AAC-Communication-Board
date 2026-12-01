@@ -7,11 +7,13 @@ import use_case.customize_board.PictogramData;
 
 /** Holds the independent board and search state for the caregiver screen. */
 public final class CustomizeBoardViewModel extends ViewModel<CustomizeBoardViewModel.State> {
+  /** Creates the view model before the board or search results have been loaded. */
   public CustomizeBoardViewModel() {
     super("Customize Board");
     setState(new State(null, null, " "));
   }
 
+  /** Combines the board, search results, and current board feedback. */
   public static final class State {
     public final Board board;
     public final SearchResults searchResults;
@@ -24,6 +26,7 @@ public final class CustomizeBoardViewModel extends ViewModel<CustomizeBoardViewM
     }
   }
 
+  /** Contains board tiles, links grouped by action ID, and board capacity. */
   public static final class Board {
     public final List<PictogramData> tiles;
     public final Map<Integer, List<PictogramData>> linkedThings;
@@ -36,6 +39,7 @@ public final class CustomizeBoardViewModel extends ViewModel<CustomizeBoardViewM
     }
   }
 
+  /** Contains matching pictograms and feedback for the current search. */
   public static final class SearchResults {
     public final List<PictogramData> tiles;
     public final String message;
