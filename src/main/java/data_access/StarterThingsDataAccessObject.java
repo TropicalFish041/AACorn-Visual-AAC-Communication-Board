@@ -31,6 +31,7 @@ public class StarterThingsDataAccessObject implements StarterThingsDataAccessInt
   private final PictogramSearchDataAccessInterface pictogramSearch;
   private final Map<String, Pictogram> cache = new HashMap<>();
 
+  /** Creates the starter list, which looks words up through the given search. */
   public StarterThingsDataAccessObject(PictogramSearchDataAccessInterface pictogramSearch) {
     this.pictogramSearch =
         Objects.requireNonNull(pictogramSearch, "pictogramSearch cannot be null");

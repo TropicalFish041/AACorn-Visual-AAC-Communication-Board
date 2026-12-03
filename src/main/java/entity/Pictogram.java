@@ -18,6 +18,7 @@ public final class Pictogram {
     this(id, label, imageLocation, WordType.THING);
   }
 
+  /** Creates a pictogram; the label and image location cannot be blank. */
   public Pictogram(int id, String label, String imageLocation, WordType type) {
     if (label == null || label.isBlank()) {
       throw new IllegalArgumentException("label cannot be blank");

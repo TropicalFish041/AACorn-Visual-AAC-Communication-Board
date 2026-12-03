@@ -46,6 +46,7 @@ public class ViewHistoryState {
     private final String timeLabel;
     private final String text;
 
+    /** Creates one formatted row of the history screen. */
     public HistoryRow(String dayLabel, String timeLabel, String text) {
       this.dayLabel = dayLabel;
       this.timeLabel = timeLabel;

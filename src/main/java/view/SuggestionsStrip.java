@@ -3,10 +3,18 @@ package view;
 import interface_adapter.suggest_things.SuggestThingsController;
 import interface_adapter.suggest_things.SuggestThingsState;
 import interface_adapter.suggest_things.SuggestThingsViewModel;
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.GridLayout;
 import java.util.List;
 import java.util.function.Consumer;
-import javax.swing.*;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.SwingWorker;
 
 /**
  * UC6: a row of suggested things for the selected action, e.g. "Suggested for play: ball (Used 2
@@ -24,6 +32,7 @@ public class SuggestionsStrip extends JPanel {
   /** Increases with every load, so an older, slower load never replaces a newer one. */
   private int latestRequest;
 
+  /** Creates an empty strip that loads suggestions through the given controller. */
   public SuggestionsStrip(SuggestThingsController controller, SuggestThingsViewModel viewModel) {
     this.controller = controller;
     this.viewModel = viewModel;
@@ -63,7 +72,7 @@ public class SuggestionsStrip extends JPanel {
    * ARASAAC the first time.
    */
   public void showFor(int actionId) {
-    int request = ++latestRequest;
+    final int request = ++latestRequest;
     title.setText("Loading suggestions...");
     cards.removeAll();
     revalidate();

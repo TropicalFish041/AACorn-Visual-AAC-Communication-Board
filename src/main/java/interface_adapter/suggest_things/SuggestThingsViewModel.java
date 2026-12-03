@@ -7,6 +7,7 @@ public class SuggestThingsViewModel extends ViewModel<SuggestThingsState> {
 
   public static final String VIEW_NAME = "suggest things";
 
+  /** Creates the view model with an empty state. */
   public SuggestThingsViewModel() {
     super(VIEW_NAME);
     setState(new SuggestThingsState());

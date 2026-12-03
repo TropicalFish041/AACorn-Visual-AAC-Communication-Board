@@ -14,6 +14,7 @@ public final class ViewHistoryOutputData {
 
   private final List<Entry> entries;
 
+  /** Creates the output with the messages in display order. */
   public ViewHistoryOutputData(List<Entry> entries) {
     this.entries =
         Collections.unmodifiableList(
@@ -30,6 +31,7 @@ public final class ViewHistoryOutputData {
     private final String text;
     private final LocalDateTime timestamp;
 
+    /** Creates one message entry with its text and time. */
     public Entry(String text, LocalDateTime timestamp) {
       this.text = Objects.requireNonNull(text, "text cannot be null");
       this.timestamp = Objects.requireNonNull(timestamp, "timestamp cannot be null");

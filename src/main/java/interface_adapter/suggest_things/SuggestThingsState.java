@@ -46,6 +46,7 @@ public class SuggestThingsState {
     private final String imageLocation;
     private final String hint;
 
+    /** Creates one suggestion button's data. */
     public SuggestionItem(int id, String label, String imageLocation, String hint) {
       this.id = id;
       this.label = label;

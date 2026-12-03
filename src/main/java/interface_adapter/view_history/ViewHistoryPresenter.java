@@ -25,6 +25,7 @@ public class ViewHistoryPresenter implements ViewHistoryOutputBoundary {
   private final ViewHistoryViewModel viewModel;
   private final Clock clock;
 
+  /** Creates a presenter that uses the system clock. */
   public ViewHistoryPresenter(ViewHistoryViewModel viewModel) {
     this(viewModel, Clock.systemDefaultZone());
   }

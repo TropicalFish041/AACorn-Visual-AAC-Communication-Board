@@ -25,6 +25,7 @@ public class InMemoryProfileDataAccessObject
 
   private ChildProfile profile;
 
+  /** Creates a data access object that keeps this profile in memory only. */
   public InMemoryProfileDataAccessObject(ChildProfile profile) {
     this.profile = Objects.requireNonNull(profile, "profile cannot be null");
   }

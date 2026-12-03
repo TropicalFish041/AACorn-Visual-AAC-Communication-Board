@@ -87,6 +87,7 @@ public final class LinkedVocabulary {
     return Collections.unmodifiableList(new ArrayList<>(things));
   }
 
+  /** Returns whether at least one thing is linked to this action. */
   public boolean hasThings(Pictogram action) {
     return !getThings(action).isEmpty();
   }

@@ -20,7 +20,7 @@ import java.util.Objects;
  *   <li>Things from the built-in starter list.
  * </ol>
  *
- * Things already linked to the action are skipped, and nothing is changed here: the caregiver
+ * <p>Things already linked to the action are skipped, and nothing is changed here: the caregiver
  * decides what to add.
  */
 public class SuggestThingsInteractor implements SuggestThingsInputBoundary {
@@ -34,6 +34,7 @@ public class SuggestThingsInteractor implements SuggestThingsInputBoundary {
   private final StarterThingsDataAccessInterface starterDataAccess;
   private final SuggestThingsOutputBoundary presenter;
 
+  /** Creates the interactor with the profile data, the starter list and the presenter. */
   public SuggestThingsInteractor(
       SuggestThingsDataAccessInterface profileDataAccess,
       StarterThingsDataAccessInterface starterDataAccess,

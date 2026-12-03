@@ -15,10 +15,12 @@ public final class CommunicationBoard {
   private final int capacity;
   private final List<Pictogram> pictograms;
 
+  /** Creates an empty board with the default capacity of 6. */
   public CommunicationBoard() {
     this(DEFAULT_CAPACITY);
   }
 
+  /** Creates an empty board that holds at most the given number of pictograms. */
   public CommunicationBoard(int capacity) {
     if (capacity <= 0) {
       throw new IllegalArgumentException("capacity must be positive");
@@ -48,6 +50,7 @@ public final class CommunicationBoard {
     }
   }
 
+  /** Returns whether this pictogram is on the board (compared by id). */
   public boolean contains(Pictogram pictogram) {
     return pictograms.contains(pictogram);
   }
@@ -60,6 +63,7 @@ public final class CommunicationBoard {
     return pictograms.isEmpty();
   }
 
+  /** Returns how many pictograms are on the board. */
   public int size() {
     return pictograms.size();
   }

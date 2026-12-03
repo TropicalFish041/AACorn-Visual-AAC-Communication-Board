@@ -15,6 +15,7 @@ public class ViewHistoryInteractor implements ViewHistoryInputBoundary {
   private final ViewHistoryDataAccessInterface dataAccess;
   private final ViewHistoryOutputBoundary presenter;
 
+  /** Creates the interactor with where history is read from and where results go. */
   public ViewHistoryInteractor(
       ViewHistoryDataAccessInterface dataAccess, ViewHistoryOutputBoundary presenter) {
     this.dataAccess = Objects.requireNonNull(dataAccess, "dataAccess cannot be null");

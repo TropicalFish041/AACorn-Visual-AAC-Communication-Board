@@ -13,6 +13,7 @@ public class SuggestThingsPresenter implements SuggestThingsOutputBoundary {
 
   private final SuggestThingsViewModel viewModel;
 
+  /** Creates a presenter that writes into the given view model. */
   public SuggestThingsPresenter(SuggestThingsViewModel viewModel) {
     this.viewModel = viewModel;
   }

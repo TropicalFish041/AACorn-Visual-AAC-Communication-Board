@@ -3,12 +3,15 @@ package view;
 import interface_adapter.view_history.ViewHistoryController;
 import interface_adapter.view_history.ViewHistoryState;
 import interface_adapter.view_history.ViewHistoryViewModel;
-import java.awt.*;
+import java.awt.BorderLayout;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
-import javax.swing.*;
+import javax.swing.BorderFactory;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
 
 /**
  * Shows the child's communication history, grouped by day. Reloads the history every time the
@@ -19,6 +22,7 @@ public class HistoryPanel extends JPanel implements PropertyChangeListener {
   private final ViewHistoryViewModel viewModel;
   private final JTextArea text = new JTextArea();
 
+  /** Builds the history screen and reloads the history each time it is shown. */
   public HistoryPanel(
       Navigator nav, ViewHistoryController controller, ViewHistoryViewModel viewModel) {
     this.viewModel = viewModel;

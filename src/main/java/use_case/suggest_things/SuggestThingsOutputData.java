@@ -13,6 +13,7 @@ public class SuggestThingsOutputData {
   private final String actionLabel;
   private final List<Suggestion> suggestions;
 
+  /** Creates the output for an action and its suggestions. */
   public SuggestThingsOutputData(String actionLabel, List<Suggestion> suggestions) {
     this.actionLabel = actionLabel;
     this.suggestions = Collections.unmodifiableList(new ArrayList<>(suggestions));
@@ -34,6 +35,7 @@ public class SuggestThingsOutputData {
     private final String imageLocation;
     private final int timesUsed;
 
+    /** Creates one suggestion and how often it was used. */
     public Suggestion(int id, String label, String imageLocation, int timesUsed) {
       this.id = id;
       this.label = label;

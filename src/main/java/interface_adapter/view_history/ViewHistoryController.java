@@ -7,6 +7,7 @@ public class ViewHistoryController {
 
   private final ViewHistoryInputBoundary interactor;
 
+  /** Creates a controller that sends requests to the interactor. */
   public ViewHistoryController(ViewHistoryInputBoundary interactor) {
     this.interactor = interactor;
   }

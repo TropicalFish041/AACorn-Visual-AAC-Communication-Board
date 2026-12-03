@@ -15,6 +15,7 @@ public final class ChildProfile {
   private final LinkedVocabulary links;
   private final List<CommunicationMessage> history;
 
+  /** Creates an empty profile: an empty board, no links and no history. */
   public ChildProfile() {
     this(new CommunicationBoard(), new LinkedVocabulary(), new ArrayList<>());
   }
@@ -42,6 +43,7 @@ public final class ChildProfile {
     return Collections.unmodifiableList(new ArrayList<>(history));
   }
 
+  /** Returns whether the child has sent at least one message. */
   public boolean hasHistory() {
     return !history.isEmpty();
   }

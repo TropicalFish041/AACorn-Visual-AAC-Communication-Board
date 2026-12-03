@@ -5,6 +5,7 @@ public class SuggestThingsInputData {
 
   private final int actionId;
 
+  /** Creates the input for the selected action's id. */
   public SuggestThingsInputData(int actionId) {
     this.actionId = actionId;
   }
