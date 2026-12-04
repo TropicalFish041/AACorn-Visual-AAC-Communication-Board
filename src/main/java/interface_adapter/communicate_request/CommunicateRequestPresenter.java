@@ -10,6 +10,7 @@ public class CommunicateRequestPresenter implements CommunicateRequestOutputBoun
 
   private final CommunicateRequestViewModel viewModel;
 
+  /** Creates a presenter for the child communication view model. */
   public CommunicateRequestPresenter(CommunicateRequestViewModel viewModel) {
     this.viewModel = viewModel;
   }

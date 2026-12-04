@@ -36,6 +36,7 @@ public final class PinPanel extends JPanel {
 
   private boolean resetMode;
 
+  /** Creates the PIN screen and connects it to the controller and view model. */
   public PinPanel(Navigator nav, PinController controller, PinViewModel viewModel) {
 
     this.nav = nav;

@@ -21,7 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 import use_case.caregiver_pin.PinDataAccessInterface;
 import use_case.communicate_request.CommunicateRequestDataAccessInterface;
-import use_case.core_message.CoreMessageDataAccessInterface;
+import use_case.speak_message.SpeakMessageDataAccessInterface;
 import use_case.customize_board.BoardCustomizationDataAccess;
 import use_case.suggest_things.SuggestThingsDataAccessInterface;
 import use_case.view_history.ViewHistoryDataAccessInterface;
@@ -30,7 +30,7 @@ import use_case.view_history.ViewHistoryDataAccessInterface;
 public final class JsonProfileDataAccessObject
     implements BoardCustomizationDataAccess,
         CommunicateRequestDataAccessInterface,
-        CoreMessageDataAccessInterface,
+        SpeakMessageDataAccessInterface,
         ViewHistoryDataAccessInterface,
         PinDataAccessInterface,
         SuggestThingsDataAccessInterface {

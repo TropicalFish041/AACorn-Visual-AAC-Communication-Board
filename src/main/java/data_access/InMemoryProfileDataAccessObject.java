@@ -7,7 +7,7 @@ import entity.LinkedVocabulary;
 import java.util.List;
 import java.util.Objects;
 import use_case.communicate_request.CommunicateRequestDataAccessInterface;
-import use_case.core_message.CoreMessageDataAccessInterface;
+import use_case.speak_message.SpeakMessageDataAccessInterface;
 import use_case.customize_board.CustomizeBoardDataAccessInterface;
 import use_case.suggest_things.SuggestThingsDataAccessInterface;
 import use_case.view_history.ViewHistoryDataAccessInterface;
@@ -18,7 +18,7 @@ import use_case.view_history.ViewHistoryDataAccessInterface;
  */
 public class InMemoryProfileDataAccessObject
     implements CommunicateRequestDataAccessInterface,
-        CoreMessageDataAccessInterface,
+        SpeakMessageDataAccessInterface,
         CustomizeBoardDataAccessInterface,
         ViewHistoryDataAccessInterface,
         SuggestThingsDataAccessInterface {

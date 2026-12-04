@@ -45,6 +45,7 @@ public class MainBoardPanel extends JPanel {
 
   private List<CommunicateRequestState.PictogramItem> displayedItems;
 
+  /** Creates the communication board and connects request and speech controls. */
   public MainBoardPanel(
       Navigator navigator,
       CommunicateRequestController controller,

@@ -7,6 +7,7 @@ public final class PinPresenter implements PinOutputBoundary {
 
   private final PinViewModel viewModel;
 
+  /** Creates a presenter for the caregiver PIN view model. */
   public PinPresenter(PinViewModel viewModel) {
     this.viewModel = viewModel;
   }

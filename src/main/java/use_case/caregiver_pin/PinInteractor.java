@@ -12,6 +12,7 @@ public final class PinInteractor implements PinInputBoundary {
   private final PinDataAccessInterface dataAccess;
   private final PinOutputBoundary presenter;
 
+  /** Creates the PIN use case with its data access and presenter. */
   public PinInteractor(PinDataAccessInterface dataAccess, PinOutputBoundary presenter) {
     this.dataAccess = dataAccess;
     this.presenter = presenter;

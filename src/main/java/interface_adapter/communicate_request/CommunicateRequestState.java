@@ -12,10 +12,12 @@ public class CommunicateRequestState {
   private boolean hasSelection;
   private String errorMessage;
 
+  /** Returns an unmodifiable view of the available pictograms. */
   public List<PictogramItem> getPictograms() {
     return Collections.unmodifiableList(pictograms);
   }
 
+  /** Replaces the available pictograms with a copy of the given list. */
   public void setPictograms(List<PictogramItem> pictograms) {
     this.pictograms = new ArrayList<>(pictograms);
   }
@@ -28,6 +30,7 @@ public class CommunicateRequestState {
     this.previewText = previewText;
   }
 
+  /** Returns whether the current request contains a selection. */
   public boolean hasSelection() {
     return hasSelection;
   }
@@ -51,6 +54,7 @@ public class CommunicateRequestState {
     private final String label;
     private final String imageLocation;
 
+    /** Creates a display item with an ID, label and image location. */
     public PictogramItem(int id, String label, String imageLocation) {
 
       this.id = id;

@@ -12,6 +12,7 @@ public final class CommunicateRequestOutputData {
   private final String previewText;
   private final boolean hasSelection;
 
+  /** Creates an immutable snapshot of the request and available pictograms. */
   public CommunicateRequestOutputData(
       List<PictogramItem> availablePictograms, String previewText, boolean hasSelection) {
 
@@ -33,6 +34,7 @@ public final class CommunicateRequestOutputData {
     return previewText;
   }
 
+  /** Returns whether the request has at least one selection. */
   public boolean hasSelection() {
     return hasSelection;
   }
@@ -44,6 +46,7 @@ public final class CommunicateRequestOutputData {
     private final String label;
     private final String imageLocation;
 
+    /** Creates a pictogram item for the request output. */
     public PictogramItem(int id, String label, String imageLocation) {
       this.id = id;
       this.label = Objects.requireNonNull(label);

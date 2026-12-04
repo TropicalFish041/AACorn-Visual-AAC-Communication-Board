@@ -13,6 +13,7 @@ public final class CommunicationDraft {
   private final String sentenceStarter;
   private final List<Pictogram> selectedPictograms;
 
+  /** Creates an empty draft with the given sentence starter. */
   public CommunicationDraft(String sentenceStarter) {
     if (sentenceStarter == null || sentenceStarter.isBlank()) {
       throw new IllegalArgumentException("sentenceStarter cannot be blank");
@@ -54,14 +55,17 @@ public final class CommunicationDraft {
     selectedPictograms.clear();
   }
 
+  /** Returns whether no pictograms have been selected. */
   public boolean isEmpty() {
     return selectedPictograms.isEmpty();
   }
 
+  /** Returns the number of selected pictograms, including repetitions. */
   public int size() {
     return selectedPictograms.size();
   }
 
+  /** Returns an unmodifiable copy of the current selections. */
   public List<Pictogram> getSelectedPictograms() {
     return Collections.unmodifiableList(new ArrayList<>(selectedPictograms));
   }

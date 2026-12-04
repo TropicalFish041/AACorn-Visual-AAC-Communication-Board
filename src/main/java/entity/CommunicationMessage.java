@@ -13,6 +13,7 @@ public final class CommunicationMessage {
   private final String text;
   private final LocalDateTime timestamp;
 
+  /** Creates a completed message with its pictograms, text and timestamp. */
   public CommunicationMessage(
       List<Pictogram> selectedPictograms, String text, LocalDateTime timestamp) {
     Objects.requireNonNull(selectedPictograms, "selectedPictograms cannot be null");

@@ -16,6 +16,7 @@ public class CommunicateRequestInteractor implements CommunicateRequestInputBoun
   private final CommunicateRequestOutputBoundary presenter;
   private final CommunicationDraft draft;
 
+  /** Creates the request use case with its data access, presenter and shared draft. */
   public CommunicateRequestInteractor(
       CommunicateRequestDataAccessInterface dataAccess,
       CommunicateRequestOutputBoundary presenter,

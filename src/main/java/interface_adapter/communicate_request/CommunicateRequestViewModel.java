@@ -7,6 +7,7 @@ public class CommunicateRequestViewModel extends ViewModel<CommunicateRequestSta
 
   public static final String VIEW_NAME = "main";
 
+  /** Creates the view model with an empty communication state. */
   public CommunicateRequestViewModel() {
     super(VIEW_NAME);
     setState(new CommunicateRequestState());

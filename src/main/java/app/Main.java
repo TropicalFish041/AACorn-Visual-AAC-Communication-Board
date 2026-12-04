@@ -115,8 +115,7 @@ public class Main {
     SpeakMessagePresenter speechPresenter =
         new SpeakMessagePresenter(speechViewModel, SwingUtilities::invokeLater);
     SpeakMessageInteractor speechInteractor =
-        new SpeakMessageInteractor(
-            dataAccess::saveMessage, new SystemTextToSpeech(), speechPresenter, draft);
+        new SpeakMessageInteractor(dataAccess, new SystemTextToSpeech(), speechPresenter, draft);
     SpeakMessageController speechController =
         new SpeakMessageController(
             speechInteractor,
