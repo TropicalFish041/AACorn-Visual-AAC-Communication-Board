@@ -166,7 +166,7 @@ public class MainBoardPanel extends JPanel {
   }
 
   private void finishSpeech() {
-    String completedCoreMessage = coreMessage;
+    final String completedCoreMessage = coreMessage;
     speaking = false;
     coreMessage = null;
     controller.loadBoard();

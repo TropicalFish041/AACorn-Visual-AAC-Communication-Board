@@ -55,6 +55,7 @@ import view.SuggestionsStrip;
 /** Builds the application and connects dependencies. */
 public class Main {
 
+  /** Initializes the application and connects all use cases. */
   public static void main(String[] args) {
     Path path = Path.of("data", "profile.json");
     ArasaacDataAccessObject arasaac = new ArasaacDataAccessObject();
