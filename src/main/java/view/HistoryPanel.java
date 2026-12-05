@@ -1,8 +1,8 @@
 package view;
 
-import interface_adapter.view_history.ViewHistoryController;
-import interface_adapter.view_history.ViewHistoryState;
-import interface_adapter.view_history.ViewHistoryViewModel;
+import interfaceadapter.viewhistory.ViewHistoryController;
+import interfaceadapter.viewhistory.ViewHistoryState;
+import interfaceadapter.viewhistory.ViewHistoryViewModel;
 import java.awt.BorderLayout;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;

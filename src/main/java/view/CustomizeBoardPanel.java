@@ -1,10 +1,10 @@
 package view;
 
-import interface_adapter.customize_board.CustomizeBoardController;
-import interface_adapter.customize_board.CustomizeBoardViewModel;
-import interface_adapter.customize_board.CustomizeBoardViewModel.Board;
-import interface_adapter.customize_board.CustomizeBoardViewModel.SearchResults;
-import interface_adapter.customize_board.CustomizeBoardViewModel.State;
+import interfaceadapter.customizeboard.CustomizeBoardController;
+import interfaceadapter.customizeboard.CustomizeBoardViewModel;
+import interfaceadapter.customizeboard.CustomizeBoardViewModel.Board;
+import interfaceadapter.customizeboard.CustomizeBoardViewModel.SearchResults;
+import interfaceadapter.customizeboard.CustomizeBoardViewModel.State;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
@@ -23,7 +23,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingWorker;
-import use_case.customize_board.PictogramData;
+import usecase.customizeboard.PictogramData;
 
 /** Caregiver controls for the main board, linked things and ARASAAC search. */
 public final class CustomizeBoardPanel extends JPanel {

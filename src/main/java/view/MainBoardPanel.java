@@ -1,10 +1,10 @@
 package view;
 
-import interface_adapter.communicate_request.CommunicateRequestController;
-import interface_adapter.communicate_request.CommunicateRequestState;
-import interface_adapter.communicate_request.CommunicateRequestViewModel;
-import interface_adapter.speak_message.SpeakMessageController;
-import interface_adapter.speak_message.SpeakMessageViewModel;
+import interfaceadapter.communicaterequest.CommunicateRequestController;
+import interfaceadapter.communicaterequest.CommunicateRequestState;
+import interfaceadapter.communicaterequest.CommunicateRequestViewModel;
+import interfaceadapter.speakmessage.SpeakMessageController;
+import interfaceadapter.speakmessage.SpeakMessageViewModel;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
@@ -21,7 +21,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
-import use_case.speak_message.SpeakMessageInputBoundary.CoreAction;
+import usecase.speakmessage.SpeakMessageInputBoundary.CoreAction;
 
 /** Child-facing communication board. */
 public class MainBoardPanel extends JPanel {

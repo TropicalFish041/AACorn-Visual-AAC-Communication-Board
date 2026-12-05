@@ -1,7 +1,7 @@
 package view;
 
-import interface_adapter.caregiver_pin.PinController;
-import interface_adapter.caregiver_pin.PinViewModel;
+import interfaceadapter.caregiverpin.PinController;
+import interfaceadapter.caregiverpin.PinViewModel;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Font;

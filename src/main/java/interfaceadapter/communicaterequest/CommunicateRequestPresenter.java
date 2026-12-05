@@ -1,0 +1,48 @@
+package interfaceadapter.communicaterequest;
+
+import java.util.ArrayList;
+import java.util.List;
+import usecase.communicaterequest.CommunicateRequestOutputBoundary;
+import usecase.communicaterequest.CommunicateRequestOutputData;
+
+/** Presenter for UC1 - Build a Request. */
+public class CommunicateRequestPresenter implements CommunicateRequestOutputBoundary {
+
+  private final CommunicateRequestViewModel viewModel;
+
+  /** Creates a presenter for the child communication view model. */
+  public CommunicateRequestPresenter(CommunicateRequestViewModel viewModel) {
+    this.viewModel = viewModel;
+  }
+
+  @Override
+  public void prepareSuccessView(CommunicateRequestOutputData outputData) {
+
+    List<CommunicateRequestState.PictogramItem> items = new ArrayList<>();
+
+    for (CommunicateRequestOutputData.PictogramItem item : outputData.getAvailablePictograms()) {
+
+      items.add(
+          new CommunicateRequestState.PictogramItem(
+              item.getId(), item.getLabel(), item.getImageLocation()));
+    }
+
+    CommunicateRequestState state = viewModel.getState();
+
+    state.setPictograms(items);
+    state.setPreviewText(outputData.getPreviewText());
+    state.setHasSelection(outputData.hasSelection());
+    state.setErrorMessage(null);
+
+    viewModel.firePropertyChange();
+  }
+
+  @Override
+  public void prepareFailView(String errorMessage) {
+    CommunicateRequestState state = viewModel.getState();
+
+    state.setErrorMessage(errorMessage);
+
+    viewModel.firePropertyChange();
+  }
+}

@@ -1,8 +1,8 @@
 package view;
 
-import interface_adapter.suggest_things.SuggestThingsController;
-import interface_adapter.suggest_things.SuggestThingsState;
-import interface_adapter.suggest_things.SuggestThingsViewModel;
+import interfaceadapter.suggestthings.SuggestThingsController;
+import interfaceadapter.suggestthings.SuggestThingsState;
+import interfaceadapter.suggestthings.SuggestThingsViewModel;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Font;
