@@ -8,6 +8,7 @@ public class SuggestThingsController {
 
   private final SuggestThingsInputBoundary interactor;
 
+  /** Creates a controller that sends requests to the given interactor. */
   public SuggestThingsController(SuggestThingsInputBoundary interactor) {
     this.interactor = interactor;
   }
