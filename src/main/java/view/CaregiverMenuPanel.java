@@ -1,9 +1,21 @@
 package view;
 
-import java.awt.*;
-import javax.swing.*;
+import java.awt.BorderLayout;
+import java.awt.Font;
+import java.awt.GridLayout;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 
+/** Caregiver menu with links to communication history and board customization. */
 public class CaregiverMenuPanel extends JPanel {
+
+  /**
+   * Creates the caregiver menu.
+   *
+   * @param nav the navigator used by the menu buttons
+   */
   public CaregiverMenuPanel(Navigator nav) {
     setLayout(new BorderLayout());
     add(new HeaderBar(nav, ScreenNames.MAIN, "Caregiver Mode"), BorderLayout.NORTH);

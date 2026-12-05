@@ -1,5 +1,6 @@
 package view;
 
+/** Names used to register and show application screens. */
 public final class ScreenNames {
   public static final String MAIN = "main";
   public static final String PIN = "pin";

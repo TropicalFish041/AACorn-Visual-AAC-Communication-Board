@@ -10,6 +10,7 @@ public class AppFrame extends JFrame implements Navigator {
   private final CardLayout cards = new CardLayout();
   private final JPanel root = new JPanel(cards);
 
+  /** Creates the main window and registers the caregiver menu and search screens. */
   public AppFrame() {
     super("AACorn");
 
