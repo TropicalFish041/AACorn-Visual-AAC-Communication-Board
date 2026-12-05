@@ -20,9 +20,13 @@ import java.util.concurrent.TimeUnit;
  */
 public final class SystemTextToSpeech implements TextToSpeechInterface {
 
+    /** How long to wait for the speech command to finish. */
     static final long TIMEOUT_SECONDS = 30;
 
-    // Reads the message as Base64 (plain ASCII, so no console-encoding problems), then speaks it.
+    /**
+     * Reads the message as Base64 (plain ASCII, so no console-encoding
+     * problems), then speaks it.
+     */
     static final String WINDOWS_SCRIPT =
             "$b = [Console]::In.ReadToEnd(); "
                     + "$t = [System.Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($b.Trim())); "
@@ -30,16 +34,30 @@ public final class SystemTextToSpeech implements TextToSpeechInterface {
                     + "$s = New-Object System.Speech.Synthesis.SpeechSynthesizer; "
                     + "$s.Speak($t)";
 
+    /** The operating system name, such as "Windows 11". */
     private final String osName;
+    /** Runs the speech command. */
     private final CommandRunner runner;
 
+    /**
+     * Creates a speaker that uses the current operating system's speech tool.
+     */
     public SystemTextToSpeech() {
         this(System.getProperty("os.name", ""), SystemTextToSpeech::runProcess);
     }
 
+    /**
+     * Creates a speaker for a given operating system and command runner, so
+     * tests can run without making any sound.
+     *
+     * @param osName the operating system name, such as "Windows 11"
+     * @param runner runs the speech command
+     */
     SystemTextToSpeech(String osName, CommandRunner runner) {
-        this.osName = Objects.requireNonNull(osName, "osName cannot be null");
-        this.runner = Objects.requireNonNull(runner, "runner cannot be null");
+        this.osName = Objects.requireNonNull(
+            osName, "osName cannot be null");
+        this.runner = Objects.requireNonNull(
+            runner, "runner cannot be null");
     }
 
     @Override
@@ -50,7 +68,9 @@ public final class SystemTextToSpeech implements TextToSpeechInterface {
 
         List<List<String>> candidates = commandsFor(osName.toLowerCase(Locale.ROOT));
         if (candidates.isEmpty()) {
-            throw new SpeechException("Text-to-speech is not supported on " + osName + ".", null);
+            throw new SpeechException(
+                "Text-to-speech is not supported on " + osName + ".",
+                null);
         }
 
         Exception lastFailure = null;
@@ -109,9 +129,22 @@ public final class SystemTextToSpeech implements TextToSpeechInterface {
         return process.exitValue();
     }
 
-    /** Runs a command, feeds it the given standard input, and returns its exit code. */
+    /** Runs a command, feeds it the given standard input, and returns its
+     * exit code.
+     */
     @FunctionalInterface
     interface CommandRunner {
-        int run(List<String> command, String standardInput) throws IOException, InterruptedException;
+
+        /**
+         * Runs the command.
+         *
+         * @param command the command and its arguments
+         * @param standardInput the text sent to the command's standard input
+         * @return the exit code of the command
+         * @throws IOException if the command could not be started
+         * @throws InterruptedException if the wait was interrupted
+         */
+        int run(List<String> command, String standardInput)
+            throws IOException, InterruptedException;
     }
 }
