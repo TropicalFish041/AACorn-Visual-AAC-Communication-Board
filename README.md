@@ -217,6 +217,12 @@ Pictograms by Sergio Palao for [ARASAAC](https://arasaac.org), owned by the Gove
 
 ## Design Diagrams
 
+### Clean Architecture Diagram
+
+![AACorn Clean Architecture diagram](docs/images/clean-architecture.png)
+
+The diagram illustrates how AACorn's classes and interfaces are organized across the four layers of Clean Architecture. The arrows represent key source-code dependencies, demonstrating the Dependency Rule and dependency inversion through use-case boundaries and data-access interfaces.
+
 ### UML Class Diagram
 
 ```mermaid
